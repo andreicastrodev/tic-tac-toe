@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf7ff;
+  --card: #f2ecff;
+  --accent: #6366f1;
+  --accent2: #f472b6;
+  --accent3: #06b6d4;
+  --ink: #1f2937;
+}
+
+.dark {
+  --bg: #0f0f14;
+  --card: #1a1b26;
+  --accent: #6366f1;
+  --accent2: #f472b6;
+  --accent3: #06b6d4;
+  --ink: #e5e7eb;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'VT323', monospace;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+}
+
+.dark body {
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.02) 2px,
+      rgba(255,255,255,0.02) 4px
+    );
+}
+
+.pixel-button {
+  @apply font-pixel text-sm px-4 py-2 rounded-none border-4 border-ink dark:border-ink-dark transition-all duration-100 active:translate-x-1 active:translate-y-1;
+  box-shadow: var(--ink) 4px 4px 0px 0px;
+}
+
+.dark .pixel-button {
+  box-shadow: var(--ink-dark) 4px 4px 0px 0px;
+}
+
+.pixel-button:active {
+  box-shadow: var(--ink) 2px 2px 0px 0px;
+}
+
+.dark .pixel-button:active {
+  box-shadow: var(--ink-dark) 2px 2px 0px 0px;
+}
+
+.game-square {
+  @apply aspect-square border-4 border-ink dark:border-ink-dark bg-card dark:bg-card-dark rounded-none transition-all duration-100 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-accent focus:ring-opacity-50;
+  min-width: min(24vw, 120px);
+  min-height: min(24vw, 120px);
+  box-shadow: var(--ink) 2px 2px 0px 0px;
+}
+
+.dark .game-square {
+  box-shadow: var(--ink-dark) 2px 2px 0px 0px;
+}
+
+.game-square:hover {
+  box-shadow: var(--ink) 3px 3px 0px 0px;
+}
+
+.dark .game-square:hover {
+  box-shadow: var(--ink-dark) 3px 3px 0px 0px;
+}
+
+.game-square:active {
+  box-shadow: var(--ink) 1px 1px 0px 0px;
+}
+
+.dark .game-square:active {
+  box-shadow: var(--ink-dark) 1px 1px 0px 0px;
+}
+
+.winning-square {
+  @apply animate-pulse-slow;
+  background-color: var(--accent2) !important;
+  border-color: var(--ink) !important;
+}
+
+.winner-banner {
+  @apply animate-bounce-subtle;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
